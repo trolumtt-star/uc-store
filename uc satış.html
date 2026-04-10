@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuna Store v4.2 - Official UC</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --bg: #05070a;
+            --card: #12161c;
+            --blue: #007bff;
+            --green: #2ecc71;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: white;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .uc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .uc-card {
+            background: var(--card);
+            border: 2px solid #222;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .uc-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .uc-card.active {
+            border-color: var(--gold);
+            background: #1a2029;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .uc-icon {
+            background: linear-gradient(135deg, #d4af37, #f1c40f);
+            color: black;
+            width: 50px;
+            height: 35px;
+            line-height: 35px;
+            margin: 0 auto 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .uc-name {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .uc-price {
+            display: block;
+            color: var(--gold);
+            font-size: 20px;
+            margin: 5px 0;
+        }
+
+        .qty-label {
+            font-size: 12px;
+            color: #888;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .qty-input {
+            width: 50px;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #444;
+            background: #000;
+            color: white;
+            text-align: center;
+        }
+
+        .form-panel {
+            background: #0d1117;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #05070a;
+            color: white;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .iban-box {
+            display: none;
+            background: #161b22;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--blue);
+            margin-top: 15px;
+        }
+
+        .summary {
+            background: #1c222b;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px dashed var(--gold);
+        }
+
+        .total-text {
+            font-size: 28px;
+            color: var(--gold);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .discount-badge {
+            background: var(--green);
+            color: black;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: none;
+            margin: 0 auto 10px;
+            width: fit-content;
+        }
+
+        .btn-send {
+            background: var(--gold);
+            color: black;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .btn-send:hover {
+            background: #b8962d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>TUNA UC STORE</h1>
+
+    <div class="uc-grid">
+        <div class="uc-card" onclick="select(60, 40)" id="c60">
+            <div class="uc-icon">UC</div>
+            <span class="uc-name">60 UC</span>
+            <span class="uc-price">40 TL</span>
+            <span class="qty-label">Adet:</span>
+            <input type="number" id="qty60" value="1" min="1" class="qty-input" onclick="event.stopPropagation()" onchange="calculate()">
+        </div>
+
+        <div class="uc-card" onclick="select(330, 220)" id="c330">
+            <div class="uc-icon">UC</div>
+            <span class="uc-name">330 UC</span>
+            <span class="uc-price">220 TL</span>
+            <span class="qty-label">Adet:</span>
+            <input type="number" id="qty330" value="1" min="1" class="qty-input" onclick="event.stopPropagation()" onchange="calculate()">
+        </div>
+
+        <div class="uc-card" onclick="select(660, 420)" id="c660">
+            <div class="uc-icon">UC</div>
+            <span class="uc-name">660 UC</span>
+            <span class="uc-price">420 TL</span>
+            <span class="qty-label">Adet:</span>
+            <input type="number" id="qty660" value="1" min="1" class="qty-input" onclick="event.stopPropagation()" onchange="calculate()">
+        </div>
+
+        <div class="uc-card" onclick="select(1800, 1060)" id="c1800">
+            <div class="uc-icon">UC</div>
+            <span class="uc-name">1800 UC</span>
+            <span class="uc-price">1060 TL</span>
+            <span class="qty-label">Adet:</span>
+            <input type="number" id="qty1800" value="1" min="1" class="qty-input" onclick="event.stopPropagation()" onchange="calculate()">
+        </div>
+
+        <div class="uc-card" onclick="select(3850, 2000)" id="c3850">
+            <div class="uc-icon">UC</div>
+            <span class="uc-name">3850 UC</span>
+            <span class="uc-price">2000 TL</span>
+            <span class="qty-label">Adet:</span>
+            <input type="number" id="qty3850" value="1" min="1" class="qty-input" onclick="event.stopPropagation()" onchange="calculate()">
+        </div>
+
+        <div class="uc-card" onclick="select(8100, 4100)" id="c8100">
+            <div class="uc-icon">UC</div>
+            <span class="uc-name">8100 UC</span>
+            <span class="uc-price">4100 TL</span>
+            <span class="qty-label">Adet:</span>
+            <input type="number" id="qty8100" value="1" min="1" class="qty-input" onclick="event.stopPropagation()" onchange="calculate()">
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <label>KARAKTER ID</label>
+        <input type="number" id="playerID" placeholder="Oyuncu ID giriniz">
+
+        <label>ÖDEME YÖNTEMİ</label>
+        <select id="method" onchange="calculate()">
+            <option value="elden">Okulda Elden Ödeme</option>
+            <option value="iban">IBAN / Banka Transferi (HEDİYE İNDİRİMLİ)</option>
+        </select>
+
+        <div id="bankDiv" style="display:none; margin-top:15px;">
+            <label>BANKA SEÇİN</label>
+            <select id="bankSelect" onchange="showBank()">
+                <option value="">Seçiniz...</option>
+                <option value="garanti">Garanti BBVA</option>
+            </select>
+            <div id="garantiInfo" class="iban-box">
+                <strong>GARANTİ BBVA</strong><br>
+                Alıcı: TUNA ÜLKÜ MEMİŞ<br>
+                IBAN: TR69 0006 2001 2650 0006 6000 18
+            </div>
+        </div>
+
+        <div id="dateDiv">
+            <label>BULUŞMA TARİHİ</label>
+            <input type="date" id="orderDate">
+        </div>
+
+        <label>SİPARİŞ NOTU (İSTEĞE BAĞLI)</label>
+        <textarea id="orderNote" placeholder="Eklemek istediğiniz bir mesaj var mı?"></textarea>
+
+        <div class="summary">
+            <div id="discBadge" class="discount-badge">İNDİRİM UYGULANDI</div>
+            <div id="summaryLabel">Sipariş: 0 UC</div>
+            <div class="total-text" id="totalPrice">0 TL</div>
+        </div>
+
+        <button class="btn-send" onclick="send()">SİPARİŞİ WHATSAPP'TAN GÖNDER</button>
+    </div>
+</div>
+
+<script>
+    let currentAmt = 0; 
+    let currentPrice = 0;
+
+    function select(amt, prc) {
+        currentAmt = amt;
+        currentPrice = prc;
+        document.querySelectorAll('.uc-card').forEach(c => c.classList.remove('active'));
+        document.getElementById('c' + amt).classList.add('active');
+        calculate();
+    }
+
+    function calculate() {
+        const method = document.getElementById('method').value;
+        const qty = parseInt(document.getElementById('qty' + currentAmt)?.value) || 1;
+        const discBadge = document.getElementById('discBadge');
+        const bankDiv = document.getElementById('bankDiv');
+        const dateDiv = document.getElementById('dateDiv');
+        
+        let total = currentPrice * qty;
+        let discount = 0;
+
+        if (method === 'iban' && currentAmt > 0) {
+            bankDiv.style.display = 'block';
+            dateDiv.style.display = 'none';
+            
+            // 60-330 indirim yok kuralı
+            if (currentAmt === 660 || currentAmt === 1800) {
+                discount = 30;
+            } else if (currentAmt >= 3850) {
+                discount = 50;
+            }
+            
+            total -= discount;
+            
+            if (discount > 0) {
+                discBadge.style.display = 'block';
+                discBadge.innerText = `-${discount} TL IBAN İNDİRİMİ`;
+            } else {
+                discBadge.style.display = 'none';
+            }
+        } else {
+            bankDiv.style.display = 'none';
+            dateDiv.style.display = 'block';
+            discBadge.style.display = 'none';
+        }
+
+        document.getElementById('totalPrice').innerText = (currentAmt > 0 ? total : 0) + " TL";
+        document.getElementById('summaryLabel').innerText = `Sipariş: ${currentAmt * qty} UC`;
+        return total;
+    }
+
+    function showBank() {
+        const val = document.getElementById('bankSelect').value;
+        document.getElementById('garantiInfo').style.display = (val === 'garanti') ? 'block' : 'none';
+    }
+
+    function send() {
+        const id = document.getElementById('playerID').value;
+        const qty = document.getElementById('qty' + currentAmt)?.value;
+        const total = document.getElementById('totalPrice').innerText;
+        const method = document.getElementById('method').value;
+        const note = document.getElementById('orderNote').value;
+
+        if(!id || currentAmt === 0) {
+            alert("Lütfen paket seç ve Oyuncu ID'ni gir kanka!");
+            return;
+        }
+
+        let msg = `🛒 *TUNA STORE - SİPARİŞ* %0A` +
+                  `━━━━━━━━━━━━━━━━━━%0A` +
+                  `🆔 *ID:* ${id}%0A` +
+                  `💎 *Paket:* ${currentAmt} UC%0A` +
+                  `🔢 *Adet:* ${qty}%0A` +
+                  `💳 *Yöntem:* ${method.toUpperCase()}%0A` +
+                  `💰 *TOPLAM:* ${total}`;
+
+        if (note.trim() !== "") {
+            msg += `%0A━━━━━━━━━━━━━━━━━━%0A📝 *NOT:* ${note}`;
+        }
+
+        window.open(`https://wa.me/905068154577?text=${msg}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
